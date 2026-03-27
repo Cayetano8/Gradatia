@@ -1,0 +1,29 @@
+﻿openapi: 3.1.0
+info:
+  title: Gradatia API
+  version: 0.1.0
+paths:
+  /auth/patient/login:
+    post:
+      summary: Patient login
+  /auth/psychologist/login:
+    post:
+      summary: Psychologist login
+  /patients/{patientId}/chat/messages:
+    post:
+      summary: Submit a patient chat message
+  /psychologists/me/patients:
+    get:
+      summary: Get psychologist patient list
+  /psychologists/me/patients/{patientId}/summaries:
+    get:
+      summary: Get summaries for a patient
+  /psychologists/me/patients/{patientId}/alerts:
+    get:
+      summary: Get alert timeline for a patient
+  /psychologists/me/patients/{patientId}/documents:
+    post:
+      summary: Upload patient document
+  /psychologists/me/patients/{patientId}/ai-query:
+    post:
+      summary: Ask AI about patient interactions

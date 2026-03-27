@@ -1,0 +1,17 @@
+﻿flowchart TD
+    P[Patient Web Portal\nEN/ES Chat] --> API[Backend API + Auth/RBAC]
+    C[Psychologist Web Portal\nRoster/Alerts/Summaries] --> API
+
+    API --> DB[(PostgreSQL\nCore PHI Data)]
+    API --> OBJ[(Encrypted Object Storage\nPatient Documents)]
+    API --> VDB[(Vector Index\nPatient-Scoped Embeddings)]
+    API --> AUDIT[(Immutable Audit Logs)]
+
+    API --> CHAT[AI Chat Orchestrator]
+    API --> SUM[Summary Worker]
+    API --> RISK[Risk/Red-Flag Classifier]
+
+    CHAT --> VDB
+    CHAT --> POLICY[Prompt Policy Engine\nNo Diagnostics]
+    RISK --> ALERT[Immediate Alert Dispatcher]
+    ALERT --> C
